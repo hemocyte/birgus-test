@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.12.0](https://github.com/hemocyte/birgus-test/compare/cli-v0.11.0...cli-v0.12.0) (2026-12-31)
+<!-- birgus: 49b342c615e0c46c2b41b5d63c647176fdfa215b -->
+
+### ⚠ BREAKING CHANGES
+
+* **cli:** greet in Danish by default ([#46](https://github.com/hemocyte/birgus-test/issues/46)) ([2d9ec55](https://github.com/hemocyte/birgus-test/commit/2d9ec555a6336a209146ccaef91feab3d66f6c80))
+
+### Security
+
+* **cli:** refuse an empty name ([#51](https://github.com/hemocyte/birgus-test/issues/51)) ([49b342c](https://github.com/hemocyte/birgus-test/commit/49b342c615e0c46c2b41b5d63c647176fdfa215b))
+
+### Dependencies
+
+* Update core to 0.10.2
+
 ## [0.11.0](https://github.com/hemocyte/birgus-test/compare/cli-v0.10.0...cli-v0.11.0) (2026-12-31)
 <!-- birgus: dff1bd32f007fec5df8e421d2654128ee21d488b -->
 
