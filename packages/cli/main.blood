@@ -1,7 +1,7 @@
 /// The `cli` program.
 namespace cli
 
-priv const VERSION: str = "0.1.0"
+priv const VERSION: str = "0.10.0"
 
 pub fn main() fails { std.sys.IoError } {
     provide { std.sys.Host } {

@@ -3,7 +3,6 @@ pull_requests = "single"
 
 [packages.core]
 paths = ["packages/core/**"]
-next = "0.10.0"
 
 [[packages.core.files]]
 path = "packages/core/package.blood"
@@ -11,7 +10,6 @@ text = 'version: "{version}"'
 
 [packages.cli]
 paths = ["packages/cli/**"]
-next = "0.10.0"
 depends = ["core"]
 latest = true
 
