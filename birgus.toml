@@ -9,7 +9,7 @@ path = "packages/core/package.blood"
 text = 'version: "{version}"'
 
 [packages.extra]
-paths = ["extra/**"]
+paths = ["extra/later/**"]
 
 [packages.cli]
 paths = ["packages/cli/**"]
