@@ -6,7 +6,12 @@ name: Release
 on: # zizmor: ignore[concurrency-limits]
   push:
     branches: [main]
+  # After a push to a release branch, release-branch.yml starts it.
   workflow_dispatch:
+    inputs:
+      branch:
+        description: The branch to release from, such as release/cli-0.10
+        default: main
 
 permissions: {}
 
@@ -68,7 +73,7 @@ jobs:
           permission-pull-requests: write
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ inputs.branch || 'main' }}
           fetch-depth: 0
           persist-credentials: false
       # The action of the same commit as the program.
