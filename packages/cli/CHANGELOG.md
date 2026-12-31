@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.1-beta.1](https://github.com/hemocyte/birgus-test/compare/cli-v0.14.0...cli-v0.14.1-beta.1) (2026-12-31)
+<!-- birgus: 92078a7308a34d9e11323429a0857512791fbf07 -->
+
+### Dependencies
+
+* Update core to 0.13.0-beta.1
+
 ## [0.14.0](https://github.com/hemocyte/birgus-test/compare/cli-v0.13.0...cli-v0.14.0) (2026-12-31)
 <!-- birgus: 98845fe3c2d37fb9e6f96fa9a4cdb8aebb9a8a2c -->
 
