@@ -25,6 +25,7 @@ text = 'VERSION: str = "{version}"'
 security = { release = "patch", section = "Security" }
 api = { release = "minor", section = "API" }
 deps = { release = "patch", section = "Dependencies" }
+i18n = { release = "patch", section = "Translations" }
 docs = { section = "Guides" }
 style = false
 perf = false
