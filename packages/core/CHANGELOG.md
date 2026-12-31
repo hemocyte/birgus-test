@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/hemocyte/birgus-test/compare/core-v0.12.0...core-v0.13.0) (2026-12-31)
+<!-- birgus: ba3b6187f024b2710a3c494f2b94a68d51b8f29f -->
+
+### Features
+
+* wave with all ten legs ([#60](https://github.com/hemocyte/birgus-test/issues/60)) ([92078a7](https://github.com/hemocyte/birgus-test/commit/92078a7308a34d9e11323429a0857512791fbf07))
+
 ## [0.13.0-beta.1](https://github.com/hemocyte/birgus-test/compare/core-v0.12.0...core-v0.13.0-beta.1) (2026-12-31)
 <!-- birgus: 92078a7308a34d9e11323429a0857512791fbf07 -->
 
