@@ -1,0 +1,7 @@
+{
+  "name": "@test/web",
+  "dependencies": { "@test/direct": "workspace:*" },
+  "devDependencies": { "renamed": "workspace:@test/bundled@*", "@test/eslint-config": "workspace:^" },
+  "optionalDependencies": { "beside": "workspace:../beside" },
+  "peerDependencies": { "@test/direct": "workspace:^", "react": "^19.0.0", "gone": "workspace:*" }
+}
