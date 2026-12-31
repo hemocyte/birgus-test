@@ -1,0 +1,5 @@
+namespace core
+
+test "it greets by name" {
+    assert greeting("crab") == "Hello, crab!"
+}

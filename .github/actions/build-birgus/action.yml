@@ -1,0 +1,30 @@
+name: Build Birgus
+description: Builds Birgus into birgus/build/birgus, from the commit in the file birgus-commit, and leaves its action in birgus. Check out this repository first.
+inputs:
+  fault:
+    description: Whether to apply fault.patch, which makes Birgus stop halfway for a test.
+    default: 'false'
+outputs:
+  commit:
+    description: The commit in birgus-commit.
+    value: ${{ steps.commit.outputs.commit }}
+runs:
+  using: composite
+  steps:
+    - id: commit
+      shell: bash
+      run: echo "commit=$(cat birgus-commit)" >> "$GITHUB_OUTPUT"
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: hemocyte/birgus
+        ref: ${{ steps.commit.outputs.commit }}
+        path: birgus
+        persist-credentials: false
+    - uses: hemocyte/.github/actions/setup-blood@c210ff9d36861f5cbb6e4df541fbd0e14b312b48 # v0.3.0
+      with:
+        cache: 'true'
+    - if: inputs.fault == 'true' && hashFiles('fault.patch') != ''
+      shell: bash
+      run: git -C birgus apply ../fault.patch
+    - shell: bash
+      run: birgus/scripts/build

@@ -1,0 +1,10 @@
+/// The `cli` program.
+namespace cli
+
+priv const VERSION: str = "0.1.0"
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        std.sys.Stdio.write_out("${core.greeting("crab")} This is cli ${VERSION}.\n")?
+    }
+}

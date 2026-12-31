@@ -1,0 +1,4 @@
+/// What the program says.
+namespace core
+
+pub fn greeting(name: str) -> str { "Hello, ${name}!" }

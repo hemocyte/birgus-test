@@ -1,0 +1,117 @@
+name: Release
+
+# Runs the Birgus that birgus-commit names. A job without the App's token builds it first.
+#
+# Only the job `birgus` waits for other runs, as in the real repositories.
+on: # zizmor: ignore[concurrency-limits]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    # Unlike the default, this fails when any command in a pipe does.
+    shell: bash
+
+jobs:
+  build:
+    name: Build Birgus
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      commit: ${{ steps.build.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/build-birgus
+        id: build
+        with:
+          fault: 'true'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: birgus
+          path: birgus/build/birgus
+          if-no-files-found: error
+
+  # The only job with the App's token. It runs only Birgus.
+  birgus:
+    name: Birgus
+    needs: build
+    # The variable is there once the GitHub App is.
+    if: vars.RELEASE_APP_CLIENT_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # One at a time. The others wait.
+    concurrency:
+      group: birgus
+      cancel-in-progress: false
+      queue: max
+    # Only main can use it, and the App only trusts this workflow in it.
+    environment: release
+    permissions:
+      id-token: write # to log in as the App
+      contents: read # to check out
+    outputs:
+      releases: ${{ steps.birgus.outputs.releases }}
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      # The action of the same commit as the program.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hemocyte/birgus
+          ref: ${{ needs.build.outputs.commit }}
+          path: birgus
+          persist-credentials: false
+      # Outside the checkout, so that it can't be a file of the repository.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: birgus
+          path: ${{ runner.temp }}/program
+      - run: chmod +x "$RUNNER_TEMP/program/birgus"
+      # `$/` only finds files of this repository, and this is a checkout of another one.
+      - uses: ./birgus # zizmor: ignore[self-repository]
+        id: birgus
+        with:
+          command: release
+          token: ${{ steps.app.outputs.token }}
+          program: ${{ runner.temp }}/program/birgus
+
+  publish:
+    name: Publish ${{ matrix.release.tag }}
+    needs: birgus
+    if: needs.birgus.outputs.releases != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ${{ fromJSON(needs.birgus.outputs.releases) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # to change the release
+    env:
+      TAG: ${{ matrix.release.tag }}
+      LATEST: ${{ matrix.release.latest }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # A real repository would build its programs from the tag in another job.
+      - run: |
+          gh api "repos/$GH_REPO/commits/$TAG" --jq .sha > "$TAG.txt"
+          gh release upload "$TAG" --clobber "$TAG.txt"
+          gh release edit "$TAG" --draft=false --latest="$LATEST"
