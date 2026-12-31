@@ -26,3 +26,6 @@ from the same commit. It can be from any branch that's on GitHub.
 
 `main` has the same rules as in the real repositories. Nobody can change or delete a tag or a published release, so each
 test goes on from the last versions.
+
+The versions start at 0.10.0. An older repository with this name had releases up to `core` 0.2.1 and `cli` 0.4.0, and
+GitHub never allows the tag of an immutable release again, also not after the repository was deleted.
