@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.13.0](https://github.com/hemocyte/birgus-test/compare/cli-v0.12.0...cli-v0.13.0) (2026-12-31)
+<!-- birgus: 488efd3c70bb9351ef0e92bd2c50a757f18b4c0a -->
+
+### Features
+
+* wave with both hands ([#9](https://github.com/hemocyte/birgus-test/issues/9)) ([afe4527](https://github.com/hemocyte/birgus-test/commit/afe45273520f70f61a15ea507ce2b4a52916f74d))
+
+### Dependencies
+
+* Update core to 0.11.0
+
 ## [0.12.0](https://github.com/hemocyte/birgus-test/compare/cli-v0.11.0...cli-v0.12.0) (2026-12-31)
 <!-- birgus: 49b342c615e0c46c2b41b5d63c647176fdfa215b -->
 
