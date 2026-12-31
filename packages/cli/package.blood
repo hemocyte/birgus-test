@@ -1,8 +1,8 @@
 /// A program that uses `core`.
-// core = "0.10.0"
+// core = "0.11.0"
 Package {
     name: "cli"
-    version: "0.12.0"
+    version: "0.13.0"
     entry: "cli.main"
     caps: [.Stdio]
     deps: [Dep { name: "core", source: .Workspace }]
