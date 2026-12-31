@@ -13,7 +13,7 @@ paths = ["extra/**"]
 
 [packages.cli]
 paths = ["packages/cli/**"]
-depends = ["core", "extra"]
+depends = ["extra"]
 latest = true
 
 [[packages.cli.files]]
