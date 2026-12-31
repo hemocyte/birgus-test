@@ -20,3 +20,6 @@ text = 'version: "{version}"'
 [[packages.cli.files]]
 path = "packages/cli/main.blood"
 text = 'VERSION: str = "{version}"'
+
+[types]
+chore = { release = "patch", section = "Chores" }
