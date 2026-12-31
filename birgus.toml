@@ -20,14 +20,3 @@ text = 'version: "{version}"'
 [[packages.cli.files]]
 path = "packages/cli/main.blood"
 text = 'VERSION: str = "{version}"'
-
-[[packages.cli.files]]
-path = "packages/cli/package.blood"
-text = 'core = "{version}"'
-version_of = "core"
-
-[[packages.cli.files]]
-path = "packages/cli/needs.txt"
-text = "core ^{version}"
-version_of = "core"
-stable = true
