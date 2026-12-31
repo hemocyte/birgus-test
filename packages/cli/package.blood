@@ -1,5 +1,5 @@
 /// A program that uses `core`.
-// core = "0.10.0"
+// core = "0.10.1"
 Package {
     name: "cli"
     version: "0.10.0"
