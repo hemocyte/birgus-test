@@ -3,7 +3,6 @@ pull_requests = "single"
 
 [packages.core]
 paths = ["packages/core/**"]
-changelog = "packages/core/CHANGES.md"
 next = "0.10.0"
 
 [[packages.core.files]]
@@ -12,7 +11,6 @@ text = 'version: "{version}"'
 
 [packages.cli]
 paths = ["packages/cli/**"]
-changelog = "packages/cli/CHANGES.md"
 next = "0.10.0"
 depends = ["core"]
 latest = true
