@@ -1,4 +1,4 @@
 namespace core
 
 /// Waves at somebody.
-pub fn wave(name: str) -> str { "*waves at ${name} with both claws*" }
+pub fn wave(name: str) -> str { "*waves at ${name} with all ten legs*" }
