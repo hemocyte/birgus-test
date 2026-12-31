@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.10.2](https://github.com/hemocyte/birgus-test/compare/core-v0.10.1...core-v0.10.2) (2026-12-31)
+<!-- birgus: 49b342c615e0c46c2b41b5d63c647176fdfa215b -->
+
+### Bug Fixes
+
+* **core:** revert "check the name" ([#47](https://github.com/hemocyte/birgus-test/issues/47)) ([bafeaf4](https://github.com/hemocyte/birgus-test/commit/bafeaf45c8b7cdd571a5387125c06d86ec125f2f))
+
+### Guides
+
+* **core:** revert "explain how to wave" ([#48](https://github.com/hemocyte/birgus-test/issues/48)) ([da229f7](https://github.com/hemocyte/birgus-test/commit/da229f7845a3a1c56e9bcd7875d18b788c2950c0))
+
 ## [0.10.1](https://github.com/hemocyte/birgus-test/compare/core-v0.10.0...core-v0.10.1) (2026-12-31)
 <!-- birgus: dff1bd32f007fec5df8e421d2654128ee21d488b -->
 
