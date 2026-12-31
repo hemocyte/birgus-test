@@ -1,5 +1,5 @@
 draft = true
-pull_requests = "single"
+pull_requests = "separate"
 
 [packages.core]
 paths = ["packages/core/**"]
