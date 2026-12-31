@@ -8,9 +8,12 @@ paths = ["packages/core/**"]
 path = "packages/core/package.blood"
 text = 'version: "{version}"'
 
+[packages.extra]
+paths = ["extra/**"]
+
 [packages.cli]
 paths = ["packages/cli/**"]
-depends = ["core"]
+depends = ["core", "extra"]
 latest = true
 
 [[packages.cli.files]]
@@ -20,3 +23,19 @@ text = 'version: "{version}"'
 [[packages.cli.files]]
 path = "packages/cli/main.blood"
 text = 'VERSION: str = "{version}"'
+
+[[packages.cli.files]]
+path = "packages/cli/package.blood"
+text = 'core = "{version}"'
+version_of = "core"
+
+[[packages.cli.files]]
+path = "packages/cli/needs.txt"
+text = "core ^{version}"
+version_of = "core"
+stable = true
+
+[[packages.cli.files]]
+path = "packages/cli/needs.txt"
+text = "extra {version}"
+version_of = "extra"
