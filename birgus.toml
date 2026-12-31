@@ -1,8 +1,9 @@
 draft = true
-pull_requests = "separate"
+pull_requests = "single"
 
 [packages.core]
 paths = ["packages/core/**"]
+prerelease = "beta"
 
 [[packages.core.files]]
 path = "packages/core/package.blood"
@@ -10,6 +11,7 @@ text = 'version: "{version}"'
 
 [packages.cli]
 paths = ["packages/cli/**"]
+prerelease = "beta"
 depends = ["core"]
 latest = true
 
