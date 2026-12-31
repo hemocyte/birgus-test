@@ -22,4 +22,8 @@ path = "packages/cli/main.blood"
 text = 'VERSION: str = "{version}"'
 
 [packages.web]
-paths = ["js/web/**"]
+paths = ["js/web/**", "js/direct/**", "js/beside/**", "!js/eslint-config/**"]
+depends = ["bundled"]
+
+[packages.bundled]
+paths = ["js/bundled/**"]
