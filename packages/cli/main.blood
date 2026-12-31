@@ -8,3 +8,4 @@ pub fn main() fails { std.sys.IoError } {
         std.sys.Stdio.write_out("${core.greeting("crab")} ${core.wave("crab")} You run cli ${VERSION}.\n")?
     }
 }
+// Clear.
