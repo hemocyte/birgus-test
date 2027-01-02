@@ -10,7 +10,7 @@ It has two packages, so that the tests cover separate versions and one package t
 | `core` | A library with one function |
 | `cli` | A program that uses `core` |
 
-`birgus.toml` has the settings of Birgus.
+The settings of Birgus are in `birgus.toml`.
 
 ## Test a Birgus
 
