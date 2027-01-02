@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.3](https://github.com/hemocyte/birgus-test/compare/cli-v0.14.2...cli-v0.14.3) (2027-01-02)
+<!-- birgus: ffc565e40028605d2cd205e9718435b4a033abe5 -->
+
+### Bug Fixes
+
+* greet even more clearly ([#77](https://github.com/hemocyte/birgus-test/issues/77)) ([658aefb](https://github.com/hemocyte/birgus-test/commit/658aefb0ca1d874f2fa35b4281d0f0609be95db7))
+
 ## [0.14.2](https://github.com/hemocyte/birgus-test/compare/cli-v0.14.1...cli-v0.14.2) (2026-12-31)
 <!-- birgus: 68a48ce6f21015d833ebb884f30fa0a9226179db -->
 
